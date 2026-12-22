@@ -1,0 +1,112 @@
+name: Build iOS27-ControlCenter 2.0.23
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check reviewed source
+        run: python3 tools/check_source.py
+      - name: Verify iOS 27.3 assets, BOMStore glyph slices, and runtime symbol guards
+        run: python3 tools/test_27_assets.py
+      - name: Verify C18->C27 binary patcher dry run
+        run: python3 tools/patch_macho_c27.py
+      - name: Verify seven physical modules and package versions
+        run: python3 tools/retained_modules.py
+      - name: Verify one native enable switch and Sileo icon removal
+        run: |
+          python3 tools/test_settings.py
+          python3 tools/test_enable_lifecycle.py
+          python3 tools/test_native_install.py
+          python3 tools/test_native_access.py
+          python3 tools/test_sileo_icon.py
+      - name: Check four-action backend and obsolete UI deletion
+        run: python3 tools/test_power_root.py
+      - name: Compile and sign single-arch C27 companion and power helper
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          mkdir -p build dist
+          SRC_OZ=(Tweak.m C27FiveSupport.m C27Symbols27.m C27IOS27Experience.m C27CarrierNames.m C27DataSwitch.m C27PowerMenu.m C27GlyphSources.m C27CellularRate.m C27Localization.m C27UptimeFix.m)
+          for ARCH in arm64 arm64e; do
+            xcrun --sdk iphoneos clang -fobjc-arc -fblocks -Oz \
+              -Werror=implicit-function-declaration -Werror=objc-method-access \
+              -Werror=incompatible-pointer-types -Werror=incompatible-function-pointer-types \
+              -isysroot "$SDK" -target "${ARCH}-apple-ios15.0" -dynamiclib -I. \
+              -framework Foundation -framework UIKit -framework CoreGraphics \
+              -framework QuartzCore -framework CoreFoundation \
+              -Wl,-dead_strip -Wl,-undefined,dynamic_lookup \
+              -Wl,-install_name,@loader_path/C27ConnectivityFive.dylib \
+              "${SRC_OZ[@]}" -o "build/C27ConnectivityFive-${ARCH}.dylib"
+            xcrun strip -x "build/C27ConnectivityFive-${ARCH}.dylib"
+            codesign --force --sign - --timestamp=none --identifier C27ConnectivityFive.dylib "build/C27ConnectivityFive-${ARCH}.dylib"
+            codesign --verify --strict "build/C27ConnectivityFive-${ARCH}.dylib"
+
+            xcrun --sdk iphoneos clang -std=c11 -Oz -Wall -Wextra -Werror \
+              -isysroot "$SDK" -target "${ARCH}-apple-ios15.0" -Wl,-dead_strip \
+              C27PowerHelper.c -o "build/C27PowerHelper-${ARCH}"
+            xcrun strip -x "build/C27PowerHelper-${ARCH}"
+            codesign --force --sign - --timestamp=none --identifier C27PowerHelper --entitlements Resources/C27PowerHelper.entitlements "build/C27PowerHelper-${ARCH}"
+            codesign --verify --strict "build/C27PowerHelper-${ARCH}"
+          done
+          # Rootless iphoneos-arm64 must carry Fat (arm64 + arm64e) slices so both A11 (palera1n)
+          # and A12+ (Dopamine, where SpringBoard runs arm64e) load natively; RootHide stays thin arm64e.
+          lipo -create build/C27ConnectivityFive-arm64.dylib build/C27ConnectivityFive-arm64e.dylib -output build/C27ConnectivityFive-arm64.fat.dylib
+          mv build/C27ConnectivityFive-arm64.fat.dylib build/C27ConnectivityFive-arm64.dylib
+          codesign --force --sign - --timestamp=none --identifier C27ConnectivityFive.dylib build/C27ConnectivityFive-arm64.dylib
+          codesign --verify --strict build/C27ConnectivityFive-arm64.dylib
+
+          lipo -create build/C27PowerHelper-arm64 build/C27PowerHelper-arm64e -output build/C27PowerHelper-arm64.fat
+          mv build/C27PowerHelper-arm64.fat build/C27PowerHelper-arm64
+          codesign --force --sign - --timestamp=none --identifier C27PowerHelper --entitlements Resources/C27PowerHelper.entitlements build/C27PowerHelper-arm64
+          codesign --verify --strict build/C27PowerHelper-arm64
+      - name: Compile and sign C27 native Settings adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          for ARCH in arm64 arm64e; do
+            xcrun --sdk iphoneos clang -fobjc-arc -fblocks -Oz -Wall -Wextra -Werror \
+              -isysroot "$SDK" -target "${ARCH}-apple-ios15.0" -dynamiclib -I. \
+              -framework Foundation -framework UIKit -framework CoreFoundation \
+              -Wl,-dead_strip -Wl,-undefined,dynamic_lookup \
+              -Wl,-install_name,@loader_path/C27FourSettings.dylib \
+              Settings/C27EnableControl.m Settings/C27SettingsBridge.m -o "build/C27FourSettings-${ARCH}.dylib"
+            xcrun strip -x "build/C27FourSettings-${ARCH}.dylib"
+            codesign --force --sign - --timestamp=none --identifier C27FourSettings.dylib "build/C27FourSettings-${ARCH}.dylib"
+            codesign --verify --strict "build/C27FourSettings-${ARCH}.dylib"
+          done
+          lipo -create build/C27FourSettings-arm64.dylib build/C27FourSettings-arm64e.dylib -output build/C27FourSettings-arm64.fat.dylib
+          mv build/C27FourSettings-arm64.fat.dylib build/C27FourSettings-arm64.dylib
+          codesign --force --sign - --timestamp=none --identifier C27FourSettings.dylib build/C27FourSettings-arm64.dylib
+          codesign --verify --strict build/C27FourSettings-arm64.dylib
+      - name: Render iOS 27.3 SF Symbols 8 into 4-bit compact atlas
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/Glyphs27Out
+          xcrun clang -fobjc-arc -O2 -Wall -Wextra -Werror \
+            -F/System/Library/PrivateFrameworks \
+            -framework Foundation -framework CoreGraphics -framework ImageIO -framework CoreUI -lz \
+            tools/render_27_glyphs.m -o build/render_27_glyphs
+          ./build/render_27_glyphs Resources/Glyphs27 Resources/Glyphs27/baseline_symbols_spec.json build/Glyphs27Out
+      - name: Patch all prebuilt Mach-Os to C27, thin to target arch, and strictly re-sign
+        run: python3 tools/prepare_core.py
+      - name: Package both single-arch C27 Chinese-only baselines
+        run: python3 tools/package.py
+      - name: Verify final package signatures, zero C18, and single-arch slices
+        run: python3 tools/verify_delivery.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iOS27-ControlCenter-2.0.23-dual
+          path: |
+            dist/com.ning.ios27controlcenter_2.0.23_iphoneos-arm64.deb
+            dist/com.ning.ios27controlcenter_2.0.23_iphoneos-arm64e.deb
+            build/package-validation.json
+            build/retained-seven-validation.json
+            build/Glyphs27Out/glyphs27-report.json
+          if-no-files-found: error
