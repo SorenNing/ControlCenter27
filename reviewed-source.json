@@ -1,6 +1,6 @@
 {
   "sha256": {
-    ".github/workflows/build.yml": "50cb1213541840a604f1a835274905efb606f29b6d05728a0d8139ea4f49d4db",
+    ".github/workflows/build.yml": "de15b929771afd259f67cab471f1e335812f2a8036b05d40778313bbe9ccf1c8",
     ".gitignore": "3945b10ab016b1c9c53a18f492b7876cab70eb197360381ba3043068fa86c614",
     "C27CarrierNames.m": "ab019edd622da286a6ee52c5a02938a65c7e34abb7b0eade336f809114ad0098",
     "C27CellularRate.m": "b50718369b877ffe4ac66f3587650e1a9f5bb2b15125122c2b9899a09416955a",
