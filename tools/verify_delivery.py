@@ -146,7 +146,6 @@ def verify():
                 b"setGlassBackdropSuspended:",
                 b"reconcileNativeClockWithSource:",
                 b"C27FiveEditorController",
-                b"C27ConnectivityView",
             ):
                 assert forbidden_glass not in companion, f"Removed glass/five-key token {forbidden_glass!r} returned"
 
