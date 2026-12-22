@@ -127,6 +127,6 @@
     "tools/test_power_root.py": "d08fde771c316f61b99efffc7f2c1eea5c3f25cb32d9a5516db5b74ecdfe21da",
     "tools/test_settings.py": "7fbc71dfc0e78c777645744a7ff34bc6c6824c14d93d2133c4d30a0bc7bbf590",
     "tools/test_sileo_icon.py": "bb0892dcc855840425d53fa0e5ed28a9c9b03edde80784260b9e15b549b37280",
-    "tools/verify_delivery.py": "969bdc39cdf8e16cf261728bd2dff486d64c02e03b28dacd418357df24810921"
+    "tools/verify_delivery.py": "ccf20cdc4139b06e52d1c1dfcf7f5d5c1d071d4e1117ec8cd3d5c0accb620bf6"
   }
 }

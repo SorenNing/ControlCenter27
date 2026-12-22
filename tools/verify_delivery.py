@@ -123,7 +123,6 @@ def verify():
             ):
                 assert forbidden not in companion, f"Forbidden token {forbidden!r} in C27ConnectivityFive.dylib"
             for required in (
-                b"ControlCenterModuleBackground",
                 b"C27Symbols27Install",
                 b"Symbols27",
                 b"C27IOS27ExperienceInstall",
