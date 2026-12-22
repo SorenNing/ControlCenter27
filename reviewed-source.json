@@ -1,9 +1,10 @@
 {
   "sha256": {
-    ".github/workflows/build.yml": "4fa5c79729c57a3cd7d78a7b94ebfea389d40b8168d9932c3e34959648942d22",
+    ".github/workflows/build.yml": "ed3aaad901d4872d2ada22e675a8ead2df5cebea0ee3c5b21d34ee6b461efdc6",
     ".gitignore": "3945b10ab016b1c9c53a18f492b7876cab70eb197360381ba3043068fa86c614",
     "C27ArtworkEffect.inc": "8b57a721895dd8ce95df3edf7e726f0ad301c3646c7204044c97b29cea6197d9",
     "C27ArtworkEffect.m": "c54f1f31cbd0bde2dd56be8e0ac49474dc12a38bd92d96cd4c95390e34d820ee",
+    "C27BackdropEffect.m": "4793f498d504d5e62b302ab8c8a23691133e71f9dbed902236e24143b7f874d6",
     "C27CarrierNames.m": "ab019edd622da286a6ee52c5a02938a65c7e34abb7b0eade336f809114ad0098",
     "C27CellularRate.m": "b50718369b877ffe4ac66f3587650e1a9f5bb2b15125122c2b9899a09416955a",
     "C27DataSwitch.m": "ef08dcc38fe0cbcc1680bc0636a91b06bd46030215b56ff4aa283577231300f3",
@@ -95,8 +96,6 @@
     "Resources/Recording/manifest.json": "9e038648bd3564d4e15afb55b57b78ec6045aa3d9c34e0f73c31b574b831c432",
     "Resources/Recording/replaykit-v2.ca/main.caml": "0491e037d88c3527e029e757dddfb2ecaddd1c39693f639edfab466a91fb2049",
     "Resources/Recording/replaykit-v2_IC.ca/main.caml": "9e1126608e588808946a89266e98ccd7990a80249dd2d2f9ffe5325ed26496dd",
-    "Resources/c27DarkBackdrop.materialrecipe": "df9488660b4008f44e4b516b4a457c68a55a1cef8f7e9ea85cc1b40e1ff41526",
-    "Resources/c27LightBackdrop.materialrecipe": "a0d3a90dd4fa08e8ae1b3e2a08c804af3bad5ee0fbfc162d93d704d9dbce1b0b",
     "Rewrite/Modules/C27ModuleRepository.m": "264209f1f33b233d55c7debcc144ce8f787b8acbdfb92f62acf94c8aa40f0473",
     "Rewrite/README.md": "4467569573ae6b6116b6317eacde8c52dba63190db947b778a73e4019dd371a2",
     "Rewrite/Settings/C27LayoutSettingsActions.h": "f2f4b3462097588b68f3494a924cd7a403608d6f72dabc1dc0a101e4fbb1b98d",
@@ -107,7 +106,7 @@
     "Settings/C27EnableControl.m": "68b00b8cca6aa9cd27c3962cbbbc0a2cb9b41d30a87a97c08dca615f223533f6",
     "Settings/C27FourSettings.plist": "d2cdbe5bb992358f38ee58a518e855c8a8fc29efe71ea94ada7d8fe042023dfc",
     "Settings/C27SettingsBridge.m": "810e2b1ed08fc2dde83565dd5afd48342bf66009be8643e181b8cc30049656eb",
-    "Tweak.m": "7f5355540dc0229e6263b61638337fcefb50a8cf5705d7a023dbee585604ae28",
+    "Tweak.m": "4aecee97a2d0221ee901ef6f1b79c2669cc2f38532b0eb4db1a26d3c1530ff57",
     "Vendor/retained-seven.json": "8500f9eba15a354999be07b05ce6694a73233f5092999e369a0d7dda0b9a67df",
     "tools/bvg_to_svg.py": "b3f0f397ab5804c517974261d1cfed1188b7b9e0fc904b3d09b321b2c8a686c3",
     "tools/check_source.py": "bd439ee302214d0c46da93ae0acc774f76a509d8ab1bc2b553cc41deed0dfd0d",
@@ -129,6 +128,6 @@
     "tools/test_power_root.py": "d08fde771c316f61b99efffc7f2c1eea5c3f25cb32d9a5516db5b74ecdfe21da",
     "tools/test_settings.py": "7fbc71dfc0e78c777645744a7ff34bc6c6824c14d93d2133c4d30a0bc7bbf590",
     "tools/test_sileo_icon.py": "bb0892dcc855840425d53fa0e5ed28a9c9b03edde80784260b9e15b549b37280",
-    "tools/verify_delivery.py": "228ec50c7e1aad8cc8747eab509afeb2f8aa499c42f8b09da89a3b816f0c74f2"
+    "tools/verify_delivery.py": "170886821a7446f05b62da8dea2105fcdf00d01633739c65a9800d335af7105f"
   }
 }

@@ -31,7 +31,7 @@ jobs:
           set -euo pipefail
           SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
           mkdir -p build dist
-          SRC_OZ=(Tweak.m C27FiveSupport.m C27ArtworkEffect.m C27Symbols27.m C27IOS27Experience.m C27CarrierNames.m C27DataSwitch.m C27PowerMenu.m C27GlyphSources.m C27CellularRate.m C27Localization.m C27UptimeFix.m)
+          SRC_OZ=(Tweak.m C27FiveSupport.m C27ArtworkEffect.m C27BackdropEffect.m C27Symbols27.m C27IOS27Experience.m C27CarrierNames.m C27DataSwitch.m C27PowerMenu.m C27GlyphSources.m C27CellularRate.m C27Localization.m C27UptimeFix.m)
           for ARCH in arm64 arm64e; do
             xcrun --sdk iphoneos clang -fobjc-arc -fblocks -Oz \
               -Werror=implicit-function-declaration -Werror=objc-method-access \

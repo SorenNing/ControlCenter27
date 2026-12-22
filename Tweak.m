@@ -28,6 +28,8 @@ FOUNDATION_EXPORT void C27UptimeFixInstall(void);
 FOUNDATION_EXPORT void C27UptimeSetPresented(BOOL presented);
 FOUNDATION_EXPORT void C27DataSwitchActivate(void);
 FOUNDATION_EXPORT void C27ArtworkEffectInstall(void);
+FOUNDATION_EXPORT void C27BackdropEffectInstall(void);
+FOUNDATION_EXPORT void C27BackdropEffectSyncShell(id shell);
 
 BOOL C27FiveIsPresented(void) { return NSThread.isMainThread && (gC27Presenting || gC27Presented) && gC27LiveShell != nil; }
 BOOL C27FiveIsPreparing(void) { return NO; }
@@ -71,6 +73,8 @@ static void C27ShellPresentHook(id self, SEL cmd) {
         gC27Presented = YES;
         C27DataSwitchActivate();
         C27ArtworkEffectInstall();
+        C27BackdropEffectInstall();
+        C27BackdropEffectSyncShell(self);
         C27PowerMenuInstall();
         C27CellularRateInstall();
         C27UptimeSetPresented(YES);
@@ -90,6 +94,7 @@ static void C27ShellDismissHook(id self, SEL cmd) {
 static void C27InstallViewHooks(void) {
     C27IOS27ExperienceInstall();
     C27ArtworkEffectInstall();
+    C27BackdropEffectInstall();
     C27PowerMenuInstall();
     Class shellClass = objc_getClass("C27Shell");
     if (!shellClass) {

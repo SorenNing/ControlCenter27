@@ -135,6 +135,7 @@ def verify():
                 b"activationStyleForClickPresentationInteraction:",
                 b"C27FiveNativeMaterial",
                 b"C27ArtworkEffectInstall",
+                b"C27BackdropEffectInstall",
             ):
                 assert required in companion, f"Required token {required!r} missing from C27ConnectivityFive.dylib"
             for forbidden_glass in (
